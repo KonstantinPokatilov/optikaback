@@ -2,36 +2,34 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Store;
+use App\Entity\Cities;
+use Dom\Text;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-class StoreCrudController extends AbstractCrudController
+#[IsGranted('ROLE_ADMIN')]
+class CitiesCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Store::class;
+        return Cities::class;
     }
 
     public function configureFields(string $pageName): iterable
     {
         return [
+            FormField::addTab('Основная информация'),
             IdField::new('id')
                 ->onlyOnIndex(),
-            TextField::new('address')
-                ->setLabel('Адрес'),
-            TextField::new('description')
-                ->setLabel('Описание'),
-            IntegerField::new('city_id')
-                ->setLabel('ID города'),
-            TextField::new('img_link')
-                ->setLabel('Ссылка на изображение'),
-            TextField::new('phone')
-                ->setLabel('Номер телефона'),
-            TextField::new('schedule')
-                ->setLabel('Расписание')
+            TextField::new('name')
+                ->setLabel('Наименование'),
+
+            FormField::addTab('Дополнительная информация'),
+            TextField::new('code')
+                ->setLabel('Код города'),
         ];
     }
 }

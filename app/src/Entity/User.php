@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use App\Security\SecurityRole;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -22,12 +23,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $email = null;
 
     #[ORM\Column(length: 50)]
-    private ?string $firstName = null;
+    private ?string $firstName = 'Пользователь';
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, nullable: true)]
     private ?string $secondName = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, nullable: true)]
     private ?string $surname = null;
 
     /**
@@ -184,5 +185,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setSurname(?string $surname): void
     {
         $this->surname = $surname;
+    }
+
+    public function isAdmin(): bool
+    {
+        return in_array(SecurityRole::ROLE_ADMIN->value, $this->roles, true);
+    }
+
+    public function isDoctor()
+    {
+        return in_array(SecurityRole::ROLE_DOCTOR->value, $this->roles, true);
     }
 }

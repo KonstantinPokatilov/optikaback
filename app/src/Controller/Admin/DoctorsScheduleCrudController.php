@@ -2,18 +2,20 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Store;
+use App\Entity\DoctorsSchedule;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-class StoreCrudController extends AbstractCrudController
+#[IsGranted('ROLE_ADMIN')]
+class DoctorsScheduleCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Store::class;
+        return DoctorsSchedule::class;
     }
 
     public function configureFields(string $pageName): iterable
@@ -21,16 +23,12 @@ class StoreCrudController extends AbstractCrudController
         return [
             IdField::new('id')
                 ->onlyOnIndex(),
-            TextField::new('address')
-                ->setLabel('Адрес'),
-            TextField::new('description')
-                ->setLabel('Описание'),
-            AssociationField::new('city')
-                ->setLabel('Город'),
-            TextField::new('img_link')
-                ->setLabel('Ссылка на изображение'),
-            TextField::new('phone')
-                ->setLabel('Номер телефона'),
+            AssociationField::new('store')
+                ->setLabel('Оптика'),
+            AssociationField::new('doctor')
+                ->setLabel('Врач'),
+            BooleanField::new('selected')
+                ->setLabel('Активность'),
             TextField::new('schedule')
                 ->setLabel('Расписание')
         ];

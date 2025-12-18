@@ -2,7 +2,8 @@
 
 namespace App\Security;
 
-class SecurityRole
+enum SecurityRole: string
 {
-
+    case ROLE_DOCTOR = 'ROLE_DOCTOR';
+    case ROLE_ADMIN = 'ROLE_ADMIN';
 }
