@@ -1,0 +1,20 @@
+#services:
+#  php:
+#    volumes: []
+#
+#  nginx:
+#    volumes:
+#      - ./docker/nginx/nginx.prod.conf:/etc/nginx/conf.d/default.conf
+#    labels:
+#      - "traefik.enable=true"
+#      - "traefik.http.routers.optikaback.entrypoints=websecure"
+#      - "traefik.http.routers.optikaback.rule=Host(`optikaback.example.com`)"
+#      - "traefik.http.services.optikaback.loadbalancer.server.port=80"
+#      - "traefik.docker.network=traefik_network"
+#      - "traefik.http.routers.optikaback.tls=true"
+#      - "traefik.http.routers.optikaback.tls.certresolver=letsencrypt"
+#
+#  mysql:
+#    volumes:
+#      - mysql_data:/var/lib/mysql/
+#    ports: []

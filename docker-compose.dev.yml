@@ -1,1 +1,30 @@
-<?php
+services:
+  nginx:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.optikaback.entrypoints=web"
+      - "traefik.http.routers.optikaback.rule=Host(`optikaback.local`)"
+      - "traefik.http.services.optikaback.loadbalancer.server.port=80"
+      - "traefik.docker.network=traefik_network"
+      - "traefik.http.routers.optikaback.tls=false"
+
+  php:
+    environment:
+      APP_ENV: dev
+
+  mysql_optikaback:
+    restart: unless-stopped
+    image: mysql:8.0-oracle
+    volumes:
+      - mysql_data:/var/lib/mysql/
+      - ./docker/mysql/init.d/:/docker-entrypoint-initdb.d/
+    environment:
+      MYSQL_DATABASE: app
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: optikaback
+      MYSQL_PASSWORD: optika123
+    networks:
+      - optikaback-network
+
+    ports:
+      - "3308:3306"

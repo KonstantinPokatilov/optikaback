@@ -31,9 +31,9 @@ class DoctorsRepository extends ServiceEntityRepository
     public function findById(int $doctorId): ?Doctors
     {
         return $this->findOneBy(
-        [
-            'id' => $doctorId
-        ]
-    );
+            [
+                'id' => $doctorId
+            ]
+        );
     }
 }

@@ -22,8 +22,8 @@ class Doctors
     #[ORM\Column(length: 255)]
     private ?string $experience = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $imgLink = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $photo = null;
 
     #[ORM\Column]
     private ?int $rating = null;
@@ -72,16 +72,20 @@ class Doctors
         return $this;
     }
 
-    public function getImgLink(): ?string
+    /**
+     * @return string|null
+     */
+    public function getPhoto(): ?string
     {
-        return $this->imgLink;
+        return $this->photo;
     }
 
-    public function setImgLink(string $imgLink): static
+    /**
+     * @param string|null $photo
+     */
+    public function setPhoto(?string $photo): void
     {
-        $this->imgLink = $imgLink;
-
-        return $this;
+        $this->photo = $photo;
     }
 
     public function getRating(): ?int

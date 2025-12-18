@@ -2,18 +2,21 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Store;
+use App\Entity\User;
+use App\Security\SecurityRole;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-class StoreCrudController extends AbstractCrudController
+#[IsGranted('ROLE_ADMIN')]
+class UserCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Store::class;
+        return User::class;
     }
 
     public function configureFields(string $pageName): iterable
@@ -21,18 +24,11 @@ class StoreCrudController extends AbstractCrudController
         return [
             IdField::new('id')
                 ->onlyOnIndex(),
-            TextField::new('address')
-                ->setLabel('Адрес'),
-            TextField::new('description')
-                ->setLabel('Описание'),
-            AssociationField::new('city')
-                ->setLabel('Город'),
-            TextField::new('img_link')
-                ->setLabel('Ссылка на изображение'),
-            TextField::new('phone')
-                ->setLabel('Номер телефона'),
-            TextField::new('schedule')
-                ->setLabel('Расписание')
+            TextField::new('email')
+                ->setLabel('Почта'),
+            ArrayField::new('roles')
+                ->setLabel('Тип прав')
+                ->setPermission(SecurityRole::ROLE_ADMIN->value)
         ];
     }
 }

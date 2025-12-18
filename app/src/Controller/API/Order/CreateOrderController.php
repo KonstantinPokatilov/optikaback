@@ -1,23 +1,31 @@
 <?php
 
-namespace App\Controller\API\Store;
+namespace App\Controller\API\Order;
 
-use App\Services\Store\StoreService;
+use App\Dto\Request\Order\CreateDoctorOrderDto;
+use App\Services\Order\CreateOrderService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-class GetStoreController extends AbstractController
+class CreateOrderController extends AbstractController
 {
     public function __construct(
-        private readonly StoreService $storeService,
+        private readonly CreateOrderService $createOrderService
     )
     {
     }
 
-    #[Route('/api/store/get', name: 'api_store_get_store')]
-    public function index(): JsonResponse
+    #[Route('/api/order/create', name: 'api_order_create_order', methods: ['POST', 'OPTIONS'])]
+    public function index(#[MapRequestPayload] CreateDoctorOrderDto $dto): JsonResponse
     {
-        return new JsonResponse($this->storeService->getStoreByCity());
+        try {
+            $result = $this->createOrderService->createOrder($dto);
+            return new JsonResponse($result);
+        } catch (\Exception $e) {
+            return new JsonResponse($e->getMessage());
+        }
+
     }
 }

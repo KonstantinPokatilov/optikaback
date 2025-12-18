@@ -3,17 +3,22 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Doctors;
+use App\Entity\Order;
+use App\Security\SecurityRole;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TimeField;
 
-class DoctorCrudController extends AbstractCrudController
+class OrderCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Doctors::class;
+        return Order::class;
     }
 
     public function configureFields(string $pageName): iterable
@@ -21,18 +26,23 @@ class DoctorCrudController extends AbstractCrudController
         return [
             IdField::new('id')
                 ->onlyOnIndex(),
-            TextField::new('name')
-                ->setLabel('Имя'),
-            TextField::new('area')
-                ->setLabel('Область'),
-            TextField::new('experience')
-                ->setLabel('Опыт'),
-            TextField::new('imgLink')
-                ->setLabel('Ссылка на изображение'),
-            IntegerField::new('rating')
-                ->setLabel('Рейтинг'),
-            IntegerField::new('reviews')
-                ->setLabel('Отзывы'),
+            AssociationField::new('client')
+                ->setLabel('Клиент'),
+            AssociationField::new('doctor')
+                ->setLabel('Врач'),
+            DateField::new('date')
+                ->setLabel('Дата')
+                ->setFormat('dd.MM.yyyy')
+                ->renderAsNativeWidget(true),
+            TimeField::new('time')
+                ->setLabel('Время приема')
+                ->setFormat('HH:mm')
+                ->renderAsNativeWidget(true),
+            DateTimeField::new('createdAt')
+                ->setLabel('Дата создания')
+                ->setFormat('dd.MM.yyyy HH:mm')
+                ->onlyOnIndex()
+                ->setPermission(SecurityRole::ROLE_ADMIN->value),
         ];
     }
 }

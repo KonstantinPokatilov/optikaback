@@ -1,15 +1,17 @@
-nelmio_api_doc:
-    type_info: true
-    documentation:
-        info:
-            title: 'Optika Backend API'
-            description: 'API for Optika application'
-            version: '0.1'
-        servers:
-            - url: 'http://optikaback.local'
-              description: 'Local development server'
-
-    areas:
-        default:
-            path_patterns:
-                - ^/api(?!/doc$)
+nelmio_cors:
+  defaults:
+    allow_credentials: true
+    allow_origin: ['*']
+    allow_headers: ['Content-Type', 'Authorization', 'X-Requested-With']
+    allow_methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH']
+    expose_headers: ['Link']
+    max_age: 3600
+    origin_regex: false
+    skip_same_as_origin: true
+  paths:
+    '^/api/':
+      allow_origin: ['*']
+      allow_headers: ['*']
+      allow_methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH']
+      allow_credentials: true
+      max_age: 3600

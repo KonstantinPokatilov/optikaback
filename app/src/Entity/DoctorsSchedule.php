@@ -24,7 +24,7 @@ class DoctorsSchedule
     #[ORM\Column]
     private ?bool $selected = null;
 
-    #[ORM\Column(length: 1500)]
+    #[ORM\Column(length: 2000)]
     private ?string $schedule = null;
 
     public function getId(): ?int

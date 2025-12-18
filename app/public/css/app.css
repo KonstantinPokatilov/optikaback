@@ -1,0 +1,67 @@
+body {
+    margin: 0 auto;
+    height: 100vh;
+    position: relative;
+    background-color: #292334;
+    display: flex;
+    flex-direction: column;
+}
+.homepage-main {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-panel-but {
+    position: absolute;
+    top: 60px;
+    right: 30px;
+    background-color: white;
+    padding: 10px;
+    border-radius: 2px;
+}
+
+.admin-panel-but a {
+    text-decoration: none;
+    color: #292334;
+    outline: none;
+}
+
+.login-container {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-title {
+    color: white;
+    text-align: center;
+    font-size: 26px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 260px;
+}
+
+.login-container form input{
+    outline: none;
+    padding: 4px;
+    padding-left: 10px;
+}
+
+
+.color-dropdown option {
+    padding: 10px !important;
+    margin: 2px 0;
+}
+
+.color-dropdown option[value="#ff0000"] { background-color: #ff0000; color: white; }
+.color-dropdown option[value="#0d00ff"] { background-color: #0d00ff; color: white; }
+.color-dropdown option[value="#00ff00"] { background-color: #00ff00; color: black; }
+.color-dropdown option[value="#ffff00"] { background-color: #ffff00; color: black; }
+
